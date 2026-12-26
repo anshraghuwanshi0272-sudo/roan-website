@@ -52,8 +52,7 @@ footer{text-align:center;padding:25px;color:#c6ad75;border-top:1px solid #80652e
 <p class="address">0x90b8815c447F52051CbC77D416c5Acc612dbCc0</p>
 <a href="https://sepolia.etherscan.io/address/0x90b8815c447F52051CbC77D416c5Acc612dbCc0" target="_blank">View on Sepolia Etherscan ↗</a>
 </div>
-<a class="wallet-btn" href="#token">Connect Wallet</a>
-</div>
+<button class="wallet-btn" onclick="connectWallet()">Connect Wallet</button></div>
 </section>
 <section id="vision">
 <h3>Our Vision</h3>
@@ -66,3 +65,22 @@ footer{text-align:center;padding:25px;color:#c6ad75;border-top:1px solid #80652e
 <footer>© 2026 ROAN. Built with a vision for farmers.<br><small>ROAN is currently on Sepolia Testnet. It has no real-money value.</small></footer>
 </body>
 </html>
+
+<script>
+async function connectWallet() {
+  if (!window.ethereum) {
+    alert("MetaMask install karo aur browser mein open karo.");
+    return;
+  }
+
+  try {
+    const accounts = await window.ethereum.request({
+      method: "eth_requestAccounts"
+    });
+
+    alert("Wallet Connected: " + accounts[0]);
+  } catch (error) {
+    alert("Wallet connection cancelled.");
+  }
+}
+</script>
