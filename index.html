@@ -64,13 +64,10 @@ footer{text-align:center;padding:25px;color:#c6ad75;border-top:1px solid #80652e
 </div>
 </section>
 <footer>© 2026 ROAN. Built with a vision for farmers.<br><small>ROAN is currently on Sepolia Testnet. It has no real-money value.</small></footer>
-</body>
-</html>
-
 <script>
 async function connectWallet() {
   if (!window.ethereum) {
-    alert("MetaMask install karo aur browser mein open karo.");
+    alert("MetaMask ko uske browser mein open karo.");
     return;
   }
 
@@ -78,10 +75,12 @@ async function connectWallet() {
     const accounts = await window.ethereum.request({
       method: "eth_requestAccounts"
     });
-
     alert("Wallet Connected: " + accounts[0]);
   } catch (error) {
     alert("Wallet connection cancelled.");
   }
 }
 </script>
+</body>
+</html>
+
